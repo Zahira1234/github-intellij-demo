@@ -1,0 +1,190 @@
+TP 4 - Réservations aériennes en Java - REPONSES.txt (parties A à D)
+=====================================================================
+(Brouillon à relire et reformuler avec tes mots avant le rendu.)
+
+---------------------------------------------------------------------
+PARTIE A
+---------------------------------------------------------------------
+Q1. Pourquoi placesVendues n'est-il pas un paramètre du constructeur ?
+Un vol qu'on vient de créer n'a encore vendu aucune place : la valeur de
+départ est connue (0) et ne dépend pas de l'appelant. Si c'était un
+paramètre, on pourrait créer un vol incohérent (par exemple placesVendues
+supérieur à capacite, ou négatif). Le constructeur garantit un état initial
+valide.
+
+Q2. Troisième constructeur Vol(String, Aeroport, Aeroport, String,
+    int capacite, double prixBase)
+Erreur de compilation :
+  constructor Vol(String,Aeroport,Aeroport,String,int,double) is already
+  defined in class Vol
+La signature d'une méthode ou d'un constructeur = son nom + la liste des
+TYPES de ses paramètres, dans l'ordre. Le nom des paramètres (capacite /
+dureeMinutes) n'en fait pas partie. Ici (int, double) existe déjà : le
+constructeur sans capacité du TP a la même signature.
+
+Avec l'ordre (double prixBase, int capacite) :
+La déclaration compile, car la signature (double, int) est différente de
+(int, double) : c'est une vraie surcharge. Mais les appels avec deux
+littéraux entiers deviennent ambigus :
+  new Vol("AT 970", cmn, mad, "2026-12-19", 130, 1200);
+  error: reference to Vol is ambiguous
+  both constructor Vol(String,Aeroport,Aeroport,String,int,double) and
+  constructor Vol(String,Aeroport,Aeroport,String,double,int) match
+Les deux constructeurs sont applicables (int -> double par élargissement) et
+aucun n'est plus précis que l'autre. Prediction.java casse aussi
+(new Vol(..., 60, 0)). Conclusion : surcharger avec les mêmes types dans un
+autre ordre est dangereux.
+
+Q3. Pourquoi un objet Aeroport plutôt que trois chaînes (x2) ?
+- Évite la duplication : un seul objet Aeroport est partagé par tous les
+  vols (6 attributs en moins dans Vol).
+- Une correction (ville, nom) se fait à un seul endroit et vaut pour tous
+  les vols.
+- Le comportement va avec les données : decrire() vit dans Aeroport.
+- Un vol "a un" aéroport de départ et d'arrivée : c'est de la composition,
+  qui reflète le modèle réel.
+
+---------------------------------------------------------------------
+PARTIE B
+---------------------------------------------------------------------
+B1. Prédictions (avant exécution)
+ A : Fès-Saïss   (a2 et a1 désignent le même objet ; v.depart = a1)
+ B : Fès         (v.arrivee = a3, un autre objet, non modifié)
+ C : true        (a1 == a2 : même adresse)
+ D : false       (a1 et a3 : deux objets distincts, adresses différentes)
+ E : true        (equals compare le contenu : "FEZ" = "FEZ")
+ F : 1000.0      (augmenter modifie l'objet pointé par x, qui est celui de v)
+ G : AT 100 1000.0   (remplacer ne change que la copie locale de la
+                      référence x)
+ H : AT 100 1    (w pointe encore vers AT 100, qui a vendu 1 place)
+ I : 0           (v pointe maintenant vers AT 200, neuf)
+
+B2. Pile et tas juste avant la ligne A (à REDESSINER A LA MAIN et à joindre
+    en photo, voici le contenu à représenter) :
+
+  PILE (main)                 TAS
+  a1 ----------------------> [Aeroport#1 code="FEZ" ville="Fès" pays="Maroc"]
+  a2 ----------------------> (même boîte que a1)
+  a3 ----------------------> [Aeroport#2 code="FEZ" ville="Fès" pays="Maroc"]
+  v  ----------------------> [Vol#1 numero="AT 100" date="2026-12-01"
+                                   dureeMinutes=70 prixBase=900.0
+                                   capacite=180 placesVendues=0
+                                   depart ------> Aeroport#1
+                                   arrivee -----> Aeroport#2 ]
+  (args -> tableau String[] vide)
+
+  Remarque : ville vaut encore "Fès" avant la ligne A, car a2.ville =
+  "Fès-Saïss" est exécutée juste avant le premier println.
+  (Les chaînes "Fès", "AT 100"... sont aussi des objets, dans le tas.)
+
+B3. Pile pendant remplacer, juste après x = new Vol(...)
+  PILE
+   main : a1, a2, a3, w? (pas encore), v ------> [Vol#1 AT 100]
+   remplacer : x ------------------------------> [Vol#2 AT 999]  (nouveau)
+  x pointe vers le NOUVEAU vol (AT 999). v (dans main) pointe toujours vers
+  Vol#1. La ligne suivante x.prixBase = 50 modifie donc Vol#2, pas Vol#1.
+
+B4. Exécution : les neuf lignes affichées sont exactement celles prédites
+(Fès-Saïss, Fès, true, false, true, 1000.0, AT 100 1000.0, AT 100 1, 0).
+Si une de TES prédictions est fausse, ajoute ici une à deux phrases sur
+l'erreur de raisonnement (confusion entre copier une référence et copier un
+objet, == contre equals, etc.).
+
+B5. Pourquoi augmenter modifie le vol de main mais pas remplacer
+Java passe les arguments par valeur : x reçoit une COPIE de la référence
+contenue dans v. Les deux références pointent vers le même objet. Dans
+augmenter, x.prixBase = ... suit la référence et modifie l'objet commun : le
+changement est visible dans main. Dans remplacer, x = new Vol(...) change
+seulement la copie locale de la référence, qui pointe désormais vers un
+autre objet ; v dans main n'est pas touchée. La modification x.prixBase = 50
+porte sur le nouvel objet, perdu à la fin de la méthode.
+
+B6. Objets créés au total
+- Aeroport : 2 (a1 et a3 ; a2 n'est qu'une deuxième référence vers a1).
+- Vol : 3 (AT 100, AT 999 dans remplacer, AT 200).
+Inatteignable à la fin de main : le vol AT 999 (plus aucune variable n'y
+pointe depuis la fin de remplacer). Il peut être récupéré par le ramasse-
+miettes. AT 100 reste atteint par w, AT 200 par v, les deux aéroports par
+a1/a2/a3 et par les vols.
+
+---------------------------------------------------------------------
+PARTIE C
+---------------------------------------------------------------------
+C4. Passager null : message obtenu AVANT protection de afficher() :
+  Exception in thread "main" java.lang.NullPointerException: Cannot invoke
+  "tp4.aero.Passager.nomComplet()" because "this.passager" is null
+      at tp4.aero.Reservation.afficher(Reservation.java:33)
+On appelle une méthode sur une référence qui ne pointe vers aucun objet.
+Correction : tester passager == null et afficher "passager inconnu".
+(confirmer() teste aussi null en premier, pour ne pas vendre de place puis
+planter sur prixAPayer.)
+
+Q1. Pourquoi passager.prixAPayer(vol) au lieu de vol.prixBase ?
+Le prix dépend du TYPE de passager, pas seulement du vol. En déléguant au
+passager, chaque classe applique sa règle de prix (polymorphisme) et
+Reservation n'a pas à connaître les types de passagers. Après la partie D :
+Reservation n'a pas changé d'une ligne, et pourtant Youssef paie 1620.0 et
+Karim 4500.0. Si Reservation lisait vol.prixBase, il faudrait un if / else
+sur le type à chaque nouveau tarif.
+
+Q2. Copies ou références ?
+Deux références vers le même objet Vol : le constructeur de Reservation
+stocke la référence reçue, il ne copie pas le vol.
+ - Test avec == : r1.vol == r2.vol donne true.
+ - Test avec placesRestantes() : après ra.confirmer(), rb.vol.placesRestantes()
+   a baissé aussi (5 -> 4), alors que rb n'a pas été confirmée.
+
+---------------------------------------------------------------------
+PARTIE D
+---------------------------------------------------------------------
+D3.1 Prix payés : 1800.0 (standard), 1620.0 (fidélité 12 000 miles),
+4500.0 (affaires). Reservation n'a pas changé : confirmer() appelle
+passager.prixAPayer(vol), et Java choisit la version de prixAPayer
+d'après le type RÉEL de l'objet à l'exécution (liaison dynamique), pas
+d'après le type déclaré (Passager).
+
+D3.2 Bornes de la réduction (vol à 1800 DH) :
+   9999 miles -> 0 %  -> 1800.0
+  10000 miles -> 10 % -> 1620.0
+  49999 miles -> 10 % -> 1620.0
+  50000 miles -> 20 % -> 1440.0
+
+D3.3 Sans super(...) dans le premier constructeur de PassagerFidelite :
+  error: constructor Passager in class Passager cannot be applied to given
+  types;
+    required: String,String,String
+    found:    no arguments
+    reason: actual and formal argument lists differ in length
+Si on n'écrit pas super(...), Java insère automatiquement super() sans
+argument en première ligne. Or Passager n'a qu'un constructeur à trois
+paramètres, donc il n'existe pas de constructeur sans argument à appeler.
+Il faut appeler explicitement super(nom, prenom, email).
+
+D3.4 prixApayer (a minuscule) avec @Override :
+  error: method does not override or implement a method from a supertype
+Sans @Override : le programme compile, car prixApayer(Vol) est alors une
+NOUVELLE méthode (nom différent), pas une redéfinition. Reservation appelle
+prixAPayer, donc la version de Passager : Karim paie 1800.0 DH au lieu de
+4500.0, sans aucune erreur. Conclusion : @Override transforme une faute de
+frappe silencieuse en erreur de compilation.
+
+D3.5 nom en private dans Passager :
+Passager compile toujours. Une classe enfant qui lit nom directement ne
+compile plus : "nom has private access in Passager" (ex. PassagerAffaires
+si on écrit "... + nom"). Dans mon code, les enfants n'accèdent jamais à nom
+directement, donc rien ne casse (Reservation passe par nomComplet()). Leur
+afficher() continue de marcher parce que super.afficher() et nomComplet()
+sont des méthodes de Passager, qui a le droit d'accéder à ses propres
+attributs privés. C'est l'idée de la séance 5 : passer par des méthodes
+(getters) plutôt que par les attributs. J'ai remis protected.
+
+Question de réflexion : fidélité ET affaires ?
+Non. Java n'autorise qu'un seul parent après extends (héritage simple) : une
+classe PassagerFidelite-et-Affaires aurait deux parents avec deux versions de
+prixAPayer, et Java ne saurait pas laquelle hériter (ambiguïté). De plus, un
+objet a une classe fixe : un passager ne peut pas changer de type.
+Autre modélisation par composition : Passager reste une seule classe et a un
+champ ProgrammeFidelite (null si absent) et un champ ContratAffaires (null
+si absent), ou une liste d'avantages. prixAPayer applique les règles de ce
+qu'il possède (réduction fidélité, tarif affaires). Un passager peut avoir
+les deux, en gagner ou en perdre, sans changer de classe.
