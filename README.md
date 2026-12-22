@@ -1,84 +1,117 @@
-# TP1 – Station Agrométéorologique de Saïss 🌦️
+# Travaux pratiques Java – Java pour le Big Data
 
-## 📌 Description
-
-Ce travail pratique consiste à développer une application Java permettant de traiter et d'analyser les données météorologiques d'une station agrométéorologique située dans la région de Saïss.
-
-L'objectif est de manipuler des données CSV, d'appliquer des opérations de validation et de réaliser des indicateurs statistiques afin de mieux comprendre les conditions météorologiques.
-
-## 🎯 Objectifs
-
-- Découvrir et utiliser l'environnement Java 17.
-- Manipuler les types de données et les variables en Java.
-- Lire et traiter des fichiers CSV.
-- Vérifier et valider les données météorologiques.
-- Calculer des indicateurs statistiques.
-- Développer une application organisée en méthodes.
-- Créer un menu interactif dans le terminal.
-
-## 🛠️ Technologies utilisées
-
-- **Langage :** Java
-- **Version :** JDK 17
-- **IDE :** IntelliJ IDEA
-- **Format des données :** CSV
-- **Outils :** Terminal Windows / PowerShell
-
-## 📂 Structure du projet
-
-```text
-TP1_AGROMETEO/
-│
-├── src/
-│   └── AgroMeteo.java
-│
-├── data/
-│   └── mesures_saiss.csv
-│
-├── README.md
-└── out_cli/
-```
-
-## ⚙️ Fonctionnalités
-
-1. Lecture des données météorologiques depuis un fichier CSV.
-2. Conversion et validation des mesures.
-3. Filtrage des données non valides.
-4. Calcul des indicateurs météorologiques.
-5. Détection des situations présentant des risques climatiques.
-6. Affichage d'un rapport et d'un bilan.
-7. Menu interactif permettant de choisir les opérations.
-
-## ▶️ Exécution du programme
-
-Depuis le dossier racine du projet, utiliser les commandes suivantes :
-
-**Compilation :**
-
-```bash
-javac --release 17 -d out_cli src/AgroMeteo.java
-```
-
-**Exécution :**
-
-```bash
-java -cp out_cli AgroMeteo
-```
-
-## 👩‍💻 Réalisé par
-
-**Zahira Ait Yhia**
-
-Étudiante en Ingénierie Digitale et Intelligence Artificielle – Big Data.
-
+**Réalisé par :** Zahira Ait Yhia – Ingénierie Digitale et Intelligence Artificielle (Big Data)
 **Établissement :** Université Euromed de Fès (UEMF)
-
 **Encadrant :** Prof. AMAMOU Ahmed
+**Année :** 2026 · **Java :** JDK 17 · **IDE :** IntelliJ IDEA
 
-## 📚 Cadre académique
+## Sommaire
 
-Travail pratique réalisé dans le cadre du module Java pour le Big Data.
+| TP | Thème | Emplacement |
+|----|-------|-------------|
+| TP1 | Station agrométéorologique de Saïss | `TP1_AGROMETEO/` |
+| TP2 | Programmation orientée objet | `TP2_POO/` |
+| TP4 | Réservations aériennes | `TP4_AERIEN/` |
+| TP6 | Tableaux | `TP6_tableau/` |
+| TP6 | Listes | `TP6_Listes_ZAHIRA AIT YHIA.zip` |
+| TP7 | Ensembles et dictionnaires (Set, Map) | `TP7_Zahira AIT YHIA.zip` |
 
----
+Les commandes ci-dessous partent de la racine du dépôt.
 
-*TP1 – Station Agrométéorologique de Saïss | 2026*
+## TP1 – Station agrométéorologique de Saïss
+
+Lecture et validation d'un fichier CSV de mesures, bilan qualité, rapports par station, alertes et menu interactif.
+
+- `AgroMeteo.java` : application complète
+- `mesures_saiss.csv` : données
+
+```bash
+cd TP1_AGROMETEO
+javac -encoding UTF-8 -d out AgroMeteo.java
+java -cp out AgroMeteo
+```
+
+## TP2 – Programmation orientée objet
+
+`PoinT.java` contient les classes `PoinT`, `Rectangle` et `Cercle` (distance, surface, périmètre, appartenance, translation).
+
+```bash
+javac -encoding UTF-8 -d out TP2_POO/PoinT.java
+java -cp out PoinT
+```
+
+## TP4 – Réservations aériennes
+
+Classes, constructeurs, composition, références, héritage et redéfinition de méthodes.
+
+| Classe | Rôle |
+|--------|------|
+| `Aeroport`, `Vol` | Aéroports et vols |
+| `Passager`, `PassagerAffaires`, `PassagerFidelite` | Types de passagers et tarifs |
+| `Reservation` | Confirmation d'une réservation |
+| `Prediction` | Exercice sur les références |
+| `Main` | Tests des parties A à D |
+
+Réponses écrites : `TP4_AERIEN/REPONSES.txt`, plus le rapport PDF dans le même dossier.
+
+```bash
+javac -encoding UTF-8 -d out TP4_AERIEN/src/*.java
+java -cp out tp4.aero.Main
+```
+
+## TP6 – Tableaux
+
+| Exercice | Fichier | Sujet |
+|----------|---------|-------|
+| 1 | `Exo1_Releve.java` | Relevé de températures, parcours d'un tableau |
+| 2 | `Exo2_Statistiques.java` | Moyenne, minimum et maximum avec valeurs absentes |
+| 3 | `Exo3_References.java` | Alias, copie et passage de tableaux |
+| 4 | `Exo4_Pluviometre.java` | Cumul et jours de pluie |
+
+```bash
+javac -encoding UTF-8 -d out TP6_tableau/*.java
+java -cp out org.example.Exo1_Releve
+```
+
+## TP6 – Listes
+
+Extraire l'archive, puis ouvrir un terminal dans le dossier `src`.
+
+| Exercice | Fichier | Sujet |
+|----------|---------|-------|
+| 1 | `Exo1_DeuxListes.java` | `ArrayList` et `LinkedList` |
+| 2 | `Exo2_FileMessages.java` | File de messages |
+| 3 | `Exo3_Trous.java` | `ListIterator` |
+| 4 | `Exo4_Chrono.java`, `reponses_ex4.txt` | Comparaison des performances |
+| 5 | `ex5/` | Liste chaînée maison |
+| 6 | `ex6/` | Fenêtre glissante de la station d'Ifrane |
+
+```bash
+javac -encoding UTF-8 -d out *.java ex5/*.java ex6/*.java
+java -cp out Exo1_DeuxListes
+```
+
+## TP7 – Ensembles et dictionnaires
+
+Extraire l'archive, puis ouvrir un terminal dans le dossier `src`.
+
+| Exercice | Fichier | Sujet |
+|----------|---------|-------|
+| 1 | `Exo1_Releves.java` | `List` et `Iterator` |
+| 2 | `Exo2_Stations.java` | `HashSet`, `LinkedHashSet`, `TreeSet` |
+| 3 | `Exo3_Compteur.java` | Comptage avec `HashMap` et `TreeMap` |
+| 4 | `Exo4_Regroupement.java` | Regroupement par station |
+| 5 | `ex5/` | `equals` et `hashCode` |
+| 6 | `ex6/` | Tableau de bord des mesures |
+
+```bash
+javac -encoding UTF-8 -d out *.java ex5/*.java ex6/*.java
+java -cp out Exo1_Releves
+```
+
+## Autres exercices (`src/main/java/`)
+
+- `Livre.java` : classe `Livre` et remise sur le prix
+- `Comptebancaire.java` : dépôt, retrait et virement
+- `Main.java`, `Point.java` : références et objets
+- `org/example/` : moyenne de notes et pluviomètre
