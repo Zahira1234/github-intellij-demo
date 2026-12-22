@@ -1,4 +1,4 @@
-# Travaux pratiques Java – Java pour le Big Data
+# Travaux pratiques – Java et Neo4j
 
 **Réalisé par :** Zahira Ait Yhia – Ingénierie Digitale et Intelligence Artificielle (Big Data)
 **Établissement :** Université Euromed de Fès (UEMF)
@@ -15,6 +15,7 @@
 | TP6 | Tableaux | `TP6_tableau/` |
 | TP6 | Listes | `TP6_Listes_ZAHIRA AIT YHIA.zip` |
 | TP7 | Ensembles et dictionnaires (Set, Map) | `TP7_Zahira AIT YHIA.zip` |
+| Neo4j – séance 1 | Graphe de la coopérative Saïss Agri | `rapport_tp_neo4j.pdf` |
 
 Les commandes ci-dessous partent de la racine du dépôt.
 
@@ -108,6 +109,33 @@ Extraire l'archive, puis ouvrir un terminal dans le dossier `src`.
 javac -encoding UTF-8 -d out *.java ex5/*.java ex6/*.java
 java -cp out Exo1_Releves
 ```
+
+## Neo4j – Séance 1 : le graphe de Saïss Agri
+
+Module : bases de données orientées graphes. Rapport : `rapport_tp_neo4j.pdf`.
+
+Objectif : installer Neo4j avec Docker, construire le graphe de la coopérative et l'interroger en Cypher, notamment pour tracer le lot de pommes d'Azrou.
+
+**Modèle :** 18 nœuds (`Agriculteur`, `Ferme`, `Culture`, `Client`) et 25 relations (`EXPLOITE`, `PRODUIT`, `LIVRE`).
+
+| Étape | Contenu |
+|-------|---------|
+| 0 | Vérifier Docker |
+| 1 | Lancer Neo4j |
+| 2 | Se connecter à Neo4j Browser |
+| 3 | Créer les premiers nœuds |
+| 4 | Charger le graphe |
+| 5 | Interroger |
+| 6 | Modifier et supprimer |
+| 7 | Arrêter et reprendre |
+
+Pour reprendre le TP avec le conteneur déjà créé :
+
+```bash
+docker start neo4j-saiss
+```
+
+Puis ouvrir `http://localhost:7474`.
 
 ## Autres exercices (`src/main/java/`)
 
